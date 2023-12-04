@@ -30,7 +30,7 @@ This layer accesses any external services or resources required for the implemen
 
 1. Persistence, e.g. database, file system, caching mechanism, etc.
 2. Third-party services, e.g. a payment gateway or email service.
-3. External APIs, e.g. a REST API or gRPC service - including micro-services within your architecture.
+3. External APIs, e.g. a REST API or gRPC service - including microservices within your architecture.
 
 The infrastructure layer can depend on the domain layer, but not vice-versa. For example, your persistence
 implementations would need to map a domain entity or aggregate root to and from a database structure.

@@ -24,6 +24,10 @@ of classes:
   - <etc>
 ```
 
+> Note that there is no framework layer here. The framework would be _outside_ the `Modules` namespace. This is because
+the framework is the outermost layer of the architecture, which would consume the module's application bus to dispatch
+commands or queries. Examples of how the module is _wired into_ the framework are provided in the tooling chapters.
+
 This structure is described in the following sections.
 
 ## Bounded Context
@@ -69,8 +73,8 @@ The client namespace is optional, and is only required if the module is consumed
 you should loosely couple modules by using _Integration Events_. However, there are scenarios where one module would
 need to call another module directly.
 
-> In a micro-service architecture, this would be the point where one micro-service representing a bounded context calls
-another micro-service representing a separate bounded context, via an API.
+> In a microservice architecture, this would be the point where one microservice representing a bounded context calls
+another microservice representing a separate bounded context, via an API.
 
 The client must not contain any business logic - therefore it must not depend on anything from the bounded context.
 
@@ -99,7 +103,7 @@ Shared
 # Microservice Architecture
 
 The module structure described above is designed to be _lifted and shifted_ to a microservice architecture. This is
-achieved as follows.
+achieved as follows. Or if the module is starting life as a microservice, this is the structure that should be used.
 
 ## Shared
 
