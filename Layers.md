@@ -1,6 +1,4 @@
-# Layers
-
-## Domain-Centric Layers
+# Domain-Centric Layers
 
 This package is designed to be used with a domain-centric approach. This means that the layers are organized by domain,
 not by technical concerns. This is a common approach in DDD (Domain-Driven Design) and ensures clean architecture.
@@ -12,11 +10,12 @@ The layers, starting from the inner-most domain layer, are:
 3. Application
 4. Framework (e.g. encompassing presentation and delivery)
 
-### Domain Layer
+## Domain Layer
 
 The domain layer contains the domain entities, aggregate roots and business logic. It is the core of the module and
 should be entirely encapsulated - i.e. it must not depend on any other layer. This allows you to structure your domain
-entities and aggregate roots in a way that ensures they are optimised for executing business logic.
+entities and aggregate roots in a way that ensures they are cleanly encapsulate business logic, ensuring the logic is
+easy to reason about and test.
 
 > It is common in monoliths for entities (or _models_) to be entwined with the database layer, or entirely coupled via
 the use of an ORM or Active Record implementation. This is a database-centric approach, and must be avoided in a
@@ -25,7 +24,7 @@ these entities to and from a database structure is entirely separate and a conce
 in the infrastructure layer. Internally within the infrastructure layer, you can use an ORM or Active Record pattern
 if you wish, but this should not be exposed outside of the persistence implementation.
 
-### Infrastructure Layer
+## Infrastructure Layer
 
 This layer accesses any external services or resources required for the implementation. Examples include:
 
@@ -38,22 +37,22 @@ implementations would need to map a domain entity or aggregate root to and from 
 
 The infrastructure layer must not depend on any layers _above_ it, i.e. the application and framework layers.
 
-### Application Layer
+## Application Layer
 
 The application layer contains the use cases of the module. These are the business processes that can be executed and
 are the entry point for the module. The application layer composes the execution of business logic via the domain layer
 and how these changes are persisted and communicated via the infrastructure layer.
 
-This package ensures a Command Query Responsibility Segregation (CQRS) approach to the application layer. This pattern
+This package uses a Command Query Responsibility Segregation (CQRS) pattern for the application layer. This pattern
 separates read (query) and write (command) operations, which makes the module easy to reason about and test:
 
 - **Commands** - operations that modify and mutate the state of the system.
-- **Queries** - read the current state of the system ( and are guaranteed never to modify the state).
+- **Queries** - operations that read the current state of the system (and are guaranteed never to modify the state).
 
 This package provides an _Application Bus_ to execute commands and queries. This is a simple interface that allows you
 to execute commands and queries in a consistent way.
 
-### Framework Layer
+## Framework Layer
 
 The framework layer is the outer-most layer and encompasses the presentation and delivery of the module. We've
 chosen to call this the _framework layer_ rather than the _presentation layer_ because with modern PHP frameworks,

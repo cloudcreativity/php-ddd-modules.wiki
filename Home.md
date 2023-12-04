@@ -1,8 +1,8 @@
-# cloudcreativity/ddd-modules
+# Domain-Driven Design Modules
 
 **Write highly encapsulated and loosely coupled modules, for domain-centric architecture.**
 
-## Why?
+# Why?
 
 A common problem that we need to solve as architects and software engineers is how to move away from a monolithic
 architecture, to _"something better"_.
@@ -24,7 +24,7 @@ their life within a monolith, helping modularise it while providing a clear path
 to an independent micro-service. Or alternatively, some modules can start their life immediately as a micro-service
 while using this package to ensure they are implemented in a consistent way to all other modules.
 
-## How to Use this Package?
+# How to Use this Package?
 
 This package provides a common PHP toolset for writing these modules.
 
@@ -33,7 +33,7 @@ This package provides a common PHP toolset for writing these modules.
 The key to achieving highly encapsulated and loosely coupled modules is _how you use the tools in this package_. That is
 described in the documentation - so ensure you read the docs before using these tools.
 
-## Inspiration
+# Inspiration
 
 The tools provided by this package have emerged out of a real-life project -
 [dancecloud.com](https://www.dancecloud.com).
@@ -44,7 +44,7 @@ become a complex monolith.
 
 Looking at a long list of additional features to add, a better architecture and a domain-centric approach was
 desperately needed. Although micro-services would in theory be desirable, they would add complexity to the
-infrastructure which would be unnecessary for the size of the project.
+infrastructure which would be unnecessary for the size of the project at that time.
 
 The solution was to incrementally transition to a modular monolith - but doing this in a way which would provide a clear
 path to micro-services in the future. I.e. an evolution along these lines:
@@ -53,6 +53,6 @@ path to micro-services in the future. I.e. an evolution along these lines:
 2. Monolith + some modules
 3. Modular Monolith
 4. Modular Monolith + some modules extracted to micro-services
-5. Micro-service architecture
+5. Micro-services
 
 This package - and in particular, the documentation describing how to use it - is the solution to this problem.
