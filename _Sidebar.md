@@ -1,19 +1,19 @@
-# [Home](./Home)
+### [Home](./Home)
 
-# Concepts
+### Concepts
 
-- [Layers](./Layers)
-- [Module Structure](./Module-Structure)
+1. [Layers](./Layers)
+2. [Module Structure](./Module-Structure)
 
-# Domain Layer
+### Domain Layer
 
-- [Entities and Aggregate Roots](./Entities-and-Aggregate-Roots)
-- [Domain Events](./Domain-Events)
+1. [Entities and Aggregate Roots](./Entities-and-Aggregate-Roots)
+2. [Domain Events](./Domain-Events)
 
-# Infrastructure Layer
+### Infrastructure Layer
 
-# Application Layer
+### Application Layer
 
-# Toolkit
+### Toolkit
 
-- [Identifiers](./Identifiers)
+1. [Identifiers](./Identifiers)
