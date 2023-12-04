@@ -1,11 +1,11 @@
-- [Home](./Home.md)
-- **Concepts**
-    - [Layers](./Layers.md)
-    - [Module Structure](./Module-Structure.md)
-- **Domain Layer**
-    - [Entities and Aggregate Roots](./Entities-and-Aggregate-Roots.md)
-    - [Domain Events](./Domain-Events.md)
-- **Infrastructure Layer**
-- **Application Layer**
-- **Toolkit**
-    - [Identifiers](./Identifiers.md)
+[Home](./Home)
+**Concepts**
+    - [Layers](./Layers)
+    - [Module Structure](./Module-Structure)
+**Domain Layer**
+    - [Entities and Aggregate Roots](./Entities-and-Aggregate-Roots)
+    - [Domain Events](./Domain-Events)
+**Infrastructure Layer**
+**Application Layer**
+**Toolkit**
+    - [Identifiers](./Identifiers)
