@@ -2,10 +2,10 @@
 
 The business logic in your domain layer will be defined in terms of the following concepts:
 
-- Entity - an object that has an identity and has state that can change in-line with business logic.
-- Aggregate Roots - an entity that is the root of an aggregate. An aggregate is a group of entities that are treated as
-  a single unit for the purpose of data changes in-line with business logic.
-- Value Object - an object that has no identity and is immutable. It is used to describe a characteristic (or
+- **Entity** - an object that has an identity and has state that can change in-line with business logic.
+- **Aggregate Roots** - an entity that is the root of an aggregate. An aggregate is a group of entities that are treated
+  as a single unit for the purpose of state changes in-line with business logic.
+- **Value Object** - an object that has no identity and is immutable. It is used to describe a characteristic (or
   characteristics) of an entity, and to define data types specific to the domain that are not represented by primitives.
   This can include enums.
 
@@ -118,7 +118,7 @@ To prevent this coupling, this package provides an `IdentifierInterface` that ca
 provides tools for working with identifiers in other layers, where you need to work with _expected identifier types_,
 e.g. an integer if the we know the persistence layer uses an auto-incrementing integer as the primary key.
 
-See the [Identifiers chapter](./Identifiers.md) for more details.
+See the [Identifiers chapter](./Identifiers) for more details.
 
 # Value Objects
 
@@ -151,7 +151,7 @@ final readonly class Customer
 }
 ```
 
-> If a value object is not intended to be extended, it should be declared `final`. In PHP >=8.2, making it readonly is
+> If a value object is not intended to be extended, it should be declared `final`. In PHP >=8.2, making it `readonly` is
 also recommended. Both prevent the value object being mocked in tests - however, this is desirable as value objects
 should not be mocked.
 

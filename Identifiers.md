@@ -1,6 +1,6 @@
 # Working with Identifiers
 
-As described in the [Entities and Aggregate Roots](./Entities-and-Aggregate-Roots.md) section, our domain layer must
+As described in the [Entities and Aggregate Roots](./Entities-and-Aggregate-Roots) section, our domain layer must
 type-hint identifiers using an `IdentifierInterface`. This prevents coupling between the domain layer and the
 persistence layer. If an entity type-hinted its identifier as an integer, it would be coupled to the persistence layer
 as it exposes the fact that the entity is persisted using an auto-incrementing integer identifier. This coupling is the
@@ -8,8 +8,8 @@ wrong way round: the infrastructure layer should be coupled to the domain layer,
 
 However, the use of this interface does present a problem: how does the infrastructure layer work with a generic
 identifier interface when it has explicit knowledge of what type of identifiers are used for each entity? For example,
-if the `User` entity uses an auto-incrementing integer identifier, how does the infrastructure layer know that it
-has received an integer id with the `User` entity?
+if the `User` entity is persisted with an auto-incrementing integer identifier, how does the `UserRepositoryInterface`
+concrete class know that it has received an integer id with the `User` entity?
 
 This package solves this problem by providing concrete implementations for each of the identifier types that could be
 received:
@@ -20,8 +20,8 @@ received:
 - `Guid` - used for polymorphism.
 
 These are described in more detail below. However, the important thing to note is that these concrete implementations
-has a `from` method that can be used to ensure the supplied identifier is of the correct type. This is useful wherever
-you need to work with identifiers in a way the expects a specific type.
+has a static `from()` method that can be used to ensure the supplied identifier is of the correct type. This is useful
+wherever you need to work with identifiers in a way the expects a specific type.
 
 ## Integer Identifiers
 

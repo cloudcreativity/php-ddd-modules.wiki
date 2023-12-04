@@ -1,6 +1,6 @@
 # Structure Explanation
 
-This package proposes a specific structure for each module. This structure is designed to provided predictability for
+This package proposes a specific structure for each module. This structure is designed to provide predictability for
 developers moving between different modules. However, it is also designed so that the module can be _lifted and shifted_
 from a modular monolith to a microservice architecture.
 
@@ -87,8 +87,8 @@ shared - because an application query may return them in the bounded context, wh
 may also return them.
 
 Integration events are another example of something that should sit in the shared namespace. That is because the
-bounded context should publish them, while clients of the bounded context should subscribe to them. Therefore, the
-integration event should be defined in the shared namespace, so both can reference them.
+bounded context should publish them, while clients of the module should subscribe to them. Therefore, the integration
+event should be defined in the shared namespace, so both can reference them.
 
 Therefore, an example structure for the shared namespace is:
 
@@ -103,7 +103,8 @@ Shared
 # Microservice Architecture
 
 The module structure described above is designed to be _lifted and shifted_ to a microservice architecture. This is
-achieved as follows. Or if the module is starting life as a microservice, this is the structure that should be used.
+achieved as follows. Or if the module is starting life as a microservice, this is the structure that should be used from
+the start.
 
 ## Shared
 
