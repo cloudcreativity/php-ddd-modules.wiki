@@ -157,11 +157,13 @@ class UserRepository implements UserRepositoryInterface
 
     public function create(User $entity): void
     {
-        $id = $this->store($this->mapper->toDatabaseRow($entity));
+        $id = new Uuid($this->uuidFactory->uuid4());
+        $data = $this->mapper->toDatabaseRow($entity);
+        $data['id'] = $id->value->toString();
 
-        $entity->setId(
-            new Uuid($this->uuidFactory->uuid4()),
-        );
+        $this->store($data);
+
+        $entity->setId($id);
 
         return $entity;
     }
@@ -207,9 +209,11 @@ GUIDs can be created using the static `fromInteger()`, `fromString()` and `fromU
 
 ```php
 // $model is an Eloquent model
-$id = Guid::fromInteger($model::class, $model->geyKey());
-$id = Guid::fromString($model::class, $model->geyKey());
-$id = Guid::fromUuid($model::class, $model->geyKey()); // or provide a Ramsey UUID instance
+$guid = Guid::fromInteger($model::class, $model->geyKey());
+$guid = Guid::fromString($model::class, $model->geyKey());
+$guid = Guid::fromUuid($model::class, $model->geyKey()); // or provide a Ramsey UUID instance
+
+$guid->type === $model::class; // true
 ```
 
 Use the `Guid::from()` method where you receive an identifier and need to ensure it is a GUID:
@@ -221,12 +225,12 @@ class UserRepository implements UserRepositoryInterface
 
     public function update(User $entity): void
     {
-        $id = Guid::from($entity->getId());
+        $guid = Guid::from($entity->getId());
 
         $values = $this->mapper->toDatabaseRow($entity);
-        $values['id'] = $id->value->toString();
+        $values['id'] = $guid->id->value;
 
-        match($id->type) {
+        match($guid->type) {
             UserModel::class => $this->storeUser($values),
             LegacyUserModel::class => $this->storeLegacyUser($values),
         };

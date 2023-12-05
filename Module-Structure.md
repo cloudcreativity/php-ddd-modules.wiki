@@ -26,7 +26,7 @@ of classes:
 
 > Note that there is no framework layer here. The framework would be _outside_ the `Modules` namespace. This is because
 the framework is the outermost layer of the architecture, which would consume the module's application bus to dispatch
-commands or queries. Examples of how the module is _wired into_ the framework are provided in the tooling chapters.
+commands or queries. Examples of how the module is _wired into_ the framework are provided in the relevant chapters.
 
 This structure is described in the following sections.
 

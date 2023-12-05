@@ -4,6 +4,7 @@
 
 1. [Layers](./Layers)
 2. [Module Structure](./Module-Structure)
+3. [Encapsulation](./Encapsulation)
 
 ### Domain Layer
 

@@ -116,7 +116,7 @@ layer.
 
 To prevent this coupling, this package provides an `IdentifierInterface` that can be used in the domain layer. It then
 provides tools for working with identifiers in other layers, where you need to work with _expected identifier types_,
-e.g. an integer if the we know the persistence layer uses an auto-incrementing integer as the primary key.
+e.g. an integer where we know the persistence layer uses an auto-incrementing integer as the primary key.
 
 See the [Identifiers chapter](./Identifiers) for more details.
 
