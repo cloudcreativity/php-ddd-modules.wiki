@@ -49,8 +49,8 @@ separates read (query) and write (command) operations, which makes the module ea
 - **Commands** - operations that modify and mutate the state of the system.
 - **Queries** - operations that read the current state of the system (and are guaranteed never to modify the state).
 
-This package provides an _Application Bus_ to execute commands and queries. This is a simple interface that allows you
-to execute commands and queries in a consistent way.
+Additionally, the application layer contains **integration event subscribers**. These define how the bounded context
+responds to events published from other modules in the system, ensuring loose coupling between the modules.
 
 ## Framework Layer
 
