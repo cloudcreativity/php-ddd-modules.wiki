@@ -14,8 +14,8 @@ The layers, starting from the inner-most domain layer, are:
 
 The domain layer contains the domain entities, aggregate roots and business logic. It is the core of the module and
 should be entirely encapsulated - i.e. it must not depend on any other layer. This allows you to structure your domain
-entities and aggregate roots in a way that ensures they are cleanly encapsulate business logic, ensuring the logic is
-easy to reason about and test.
+entities and aggregate roots in a way that ensures they cleanly encapsulate business logic, ensuring the logic is easy
+to reason about and test.
 
 > It is common in monoliths for entities (or _models_) to be entwined with the database layer, or entirely coupled via
 the use of an ORM or Active Record implementation. This is a database-centric approach, and must be avoided in a
@@ -72,4 +72,4 @@ The framework layer will typically:
 1. Dispatch commands via the application bus.
 2. Execute queries via the application bus.
 3. Implement infrastructure components (expressed as interfaces in the infrastructure layer) where framework tooling is
-   to be used, e.g. a Laravel implementation of a persistence interface that internally uses Eloquent models.
+   to be used. E.g. a Laravel implementation of a persistence interface that internally uses Eloquent models.

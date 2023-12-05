@@ -71,3 +71,174 @@ class UserRepository implements UserRepositoryInterface
     }
 }
 ```
+
+> There may be scenarios where you map data from multiple database tables to a single entity. If these tables all use
+integer identifiers, there would be no way to distinguish which table the identifier originates from. In this case, you
+should use a `Guid` instead.
+
+## String Identifiers
+
+Create a string id as follows:
+
+```php
+use CloudCreativity\Modules\Toolkit\Identifiers\StringId;
+
+$id = new StringId(123);
+```
+
+> Use the `Uuid` identifier instead of the string identifier if you are using UUIDs.
+
+For example, in a repository you might use this as follows:
+
+```php
+class UserRepository implements UserRepositoryInterface
+{
+    // ...
+
+    public function create(User $entity): void
+    {
+        $id = $this->store($this->mapper->toDatabaseRow($entity));
+
+        $entity->setId(new StringId($id));
+
+        return $entity;
+    }
+}
+```
+
+Use the `StringId::from()` method where you receive an identifier and need to ensure it is a string id:
+
+```php
+class UserRepository implements UserRepositoryInterface
+{
+    // ...
+
+    public function update(User $entity): void
+    {
+        $id = StringId::from($entity->getId());
+
+        $values = $this->mapper->toDatabaseRow($entity);
+        $values['id'] = $id->value;
+
+        $this->store($values);
+
+        return $entity;
+    }
+}
+```
+
+> There may be scenarios where you map data from multiple database tables to a single entity. If these tables all use
+string identifiers, there would be no way to distinguish which table the identifier originates from. In this case, you
+should use a `Guid` instead.
+
+## UUID Identifiers
+
+The `Uuid` identifier class is a wrapper around the `ramsey/uuid` package. For example:
+
+```php
+use CloudCreativity\Modules\Toolkit\Identifiers\Uuid;
+use Ramsey\Uuid\Uuid as BaseUuid;
+
+$id = new Uuid(BaseUuid::uuid4());
+```
+
+For example, in a repository you might use this as follows:
+
+```php
+use App\Modules\UserManagement\Domain\User;
+use CloudCreativity\Modules\Toolkit\Identifiers\Uuid;
+use Ramsey\Uuid\UuidFactoryInterface;
+
+class UserRepository implements UserRepositoryInterface
+{
+    private readonly UuidFactoryInterface $uuidFactory;
+
+    // ...
+
+    public function create(User $entity): void
+    {
+        $id = $this->store($this->mapper->toDatabaseRow($entity));
+
+        $entity->setId(
+            new Uuid($this->uuidFactory->uuid4()),
+        );
+
+        return $entity;
+    }
+}
+```
+
+Use the `Uuid::from()` method where you receive an identifier and need to ensure it is a UUID:
+
+```php
+class UserRepository implements UserRepositoryInterface
+{
+    // ...
+
+    public function update(User $entity): void
+    {
+        $id = Uuid::from($entity->getId());
+
+        $values = $this->mapper->toDatabaseRow($entity);
+        $values['id'] = $id->value->toString();
+
+        $this->store($values);
+
+        return $entity;
+    }
+}
+```
+
+> There may be scenarios where you map data from multiple database tables to a single entity. If these tables all use
+UUIDs as there primary key, in theory the chance of collision is exceptionally low. However, you may want to guarantee
+that you can distinguish the origin of the identifier. In this case, you should use a `Guid` instead.
+
+## GUID Identifiers
+
+The `Guid` identifier is a wrapper around either the `IntegerId`, `StringId` or `Uuid`, but allows you to also store a
+_type_ with the wrapped identifier. This is intended for scenarios where you are mapping values from multiple data
+sources to a single entity class - and therefore using only an integer, string or UUID does not provide enough context
+to understand the source of the entity.
+
+The _type_ you provide to the Guid can be anything you like. Examples would be the fully-qualified class of an Eloquent
+model, or a database table name.
+
+GUIDs can be created using the static `fromInteger()`, `fromString()` and `fromUuid()` methods. For example:
+
+```php
+// $model is an Eloquent model
+$id = Guid::fromInteger($model::class, $model->geyKey());
+$id = Guid::fromString($model::class, $model->geyKey());
+$id = Guid::fromUuid($model::class, $model->geyKey()); // or provide a Ramsey UUID instance
+```
+
+Use the `Guid::from()` method where you receive an identifier and need to ensure it is a GUID:
+
+```php
+class UserRepository implements UserRepositoryInterface
+{
+    // ...
+
+    public function update(User $entity): void
+    {
+        $id = Guid::from($entity->getId());
+
+        $values = $this->mapper->toDatabaseRow($entity);
+        $values['id'] = $id->value->toString();
+
+        match($id->type) {
+            UserModel::class => $this->storeUser($values),
+            LegacyUserModel::class => $this->storeLegacyUser($values),
+        };
+
+        return $entity;
+    }
+}
+```
+
+If you have a GUID and need to ensure it is of a specific type, use the `assertType()` helper:
+
+```php
+$guid = Guid::from($entity->getId());
+$guid->assertType(UserModel::class); // throws if not a user model.
+```

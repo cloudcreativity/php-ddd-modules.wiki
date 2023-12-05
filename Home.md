@@ -13,10 +13,10 @@ microservices is easy; the difficulties it poses are:
 1. how to get from a monolithic architecture to a microservices architecture incrementally - because a full re-write
    is rarely an option; and
 2. it introduces significant infrastructure complexity which may not be appropriate for all software systems - so you
-   may want to avoid this complexity now, but build in a way that provides an easy transition to micro-services in the
+   may want to avoid this complexity now, but build in a way that provides an easy transition to microservices in the
    future.
 
-This can be solved by using a _modular monolith_ architecture to transition from the monolith to micro-services in an
+This can be solved by using a _modular monolith_ architecture to transition from the monolith to microservices in an
 incremental way.
 
 This package provides a toolset for writing highly encapsulated and loosely coupled modules. These modules can start
@@ -53,6 +53,6 @@ path to microservices in the future. I.e. an evolution along these lines:
 2. Monolith + some modules
 3. Modular Monolith
 4. Modular Monolith + some modules extracted to microservices
-5. Micro-services
+5. Microservices
 
 This package - and in particular, the documentation describing how to use it - is the solution to this problem.

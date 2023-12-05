@@ -74,7 +74,7 @@ you should loosely couple modules by using _Integration Events_. However, there 
 need to call another module directly.
 
 > In a microservice architecture, this would be the point where one microservice representing a bounded context calls
-another microservice representing a separate bounded context, via an API.
+another microservice representing a separate bounded context, e.g. via an API.
 
 The client must not contain any business logic - therefore it must not depend on anything from the bounded context.
 
