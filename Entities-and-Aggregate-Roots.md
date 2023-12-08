@@ -23,7 +23,7 @@ use CloudCreativity\Modules\Domain\EntityInterface;
 use CloudCreativity\Modules\Domain\EntityTrait;
 use CloudCreativity\Modules\Toolkit\Identifiers\IdentifierInterface;
 
-class Event implements EntityInterface
+class BookableEvent implements EntityInterface
 {
     use EntityTrait;
 
@@ -52,7 +52,7 @@ use CloudCreativity\Modules\Domain\EntityInterface;
 use CloudCreativity\Modules\Domain\EntityWithNullableIdTrait;
 use CloudCreativity\Modules\Toolkit\Identifiers\IdentifierInterface;
 
-class Event implements EntityInterface
+class BookableEvent implements EntityInterface
 {
     use EntityWithNullableIdTrait;
 

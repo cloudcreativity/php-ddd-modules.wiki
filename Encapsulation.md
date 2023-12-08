@@ -11,18 +11,18 @@ because the developer only needs to think about the module _itself_, not the out
 # Coupling
 
 Although modules are encapsulated, there are times when module-to-module communication is required. For example, an
-"event management" bounded context may need to amend its attendee totals when a customer completes an order. However,
-completing orders is a concern of the _Checkout_ bounded context.
+in-person "event management" bounded context may need to amend its attendee totals when a customer completes an order.
+However, completing orders is a concern of the "checkout" bounded context.
 
 Modules should have clearly defined _boundaries_ that define how they communicate with other modules. This is achieved
-either by _loose_ or _tight_ coupling:
+either by _loose_ or _direct_ coupling:
 
 - **Loose Coupling** - the module defines an integration event that it publishes to an event bus. Other modules can
   subscribe to this event, and react to it. This is the preferred approach, as it is loosely coupled and the
   integration event defines the data contract for the coupling.
 - **Direct Coupling** - the module directly calls another module via an interface that clearly defines the boundary
   between modules and the data contract. This is less desirable but necessary for some use cases, for example where one
-  bounded context requires information from another as an input to the execution its business logic.
+  bounded context requires information from another as an input to the execution of its business logic.
 
 # Entry Points
 
@@ -45,9 +45,9 @@ coupling to the module that implements the client interface.
 Clients do not represent another entry point to the bounded context - they provide an anti-corruption layer for
 accessing the bounded context _remotely_ from another context.
 
-This is easy to imagine from in a microservices infrastructure. The client internally would submit a request to the
+This is easy to imagine in a microservices infrastructure. The client internally would submit a request to the
 bounded context's microservice (e.g. over HTTP or gRPC), which internally within the receiving controller would dispatch
-commands and/or queries as the entry point to the business logic.
+commands and/or queries in the application layer as the entry point to the business logic.
 
 For a modular monolith, as both bounded contexts exist in the same application, the client internally can dispatch
 commands and/or queries directly to the bounded context's application layer. Here it may feel contrived to be using a
